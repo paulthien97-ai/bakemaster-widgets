@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bake Master: drag to compare</title>
+<style>
+  @font-face { font-family:Anton; src:url(Anton-Regular.ttf); font-display:swap; }
+  :root { --ink:#111; --bg:#1b1b1d; --green:#02fe2b; --split:50%; --zoom:1; --fx:50%; --fy:50%; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); overflow:hidden; color:#f2f2f2;
+    font:600 13px/1.2 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .stage { position:absolute; inset:0; overflow:hidden; cursor:ew-resize; user-select:none; -webkit-user-select:none;
+    touch-action:pan-y; outline:none; }
+  .side { position:absolute; inset:0; overflow:hidden; background:radial-gradient(circle at 50% 45%, #34353a, #1f2023 75%); }
+  .side.high { clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+  .zoom { position:absolute; inset:0; transform-origin:var(--fx) var(--fy); transform:scale(var(--zoom)); }
+  .ease .zoom { transition:transform .6s cubic-bezier(.4,0,.2,1); }
+  .zoom img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+  .wire { opacity:0; transition:opacity .35s; }
+  .wires .wire { opacity:1; }
+  .line { position:absolute; top:0; bottom:0; left:var(--split); width:4px; margin-left:-2px; background:var(--green); pointer-events:none; }
+  .knob { position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%;
+    background:var(--green); box-shadow:0 2px 12px rgba(0,0,0,.45); transition:transform .15s; }
+  .stage:hover .knob, .stage:focus-visible .knob { transform:scale(1.15); }
+  .knob::before, .knob::after { content:""; position:absolute; top:50%; margin-top:-8px; border:8px solid transparent; }
+  .knob::before { left:1px; border-right-color:var(--ink); } .knob::after { right:1px; border-left-color:var(--ink); }
+  .tag { position:absolute; top:clamp(8px,1.8vw,18px); padding:.28em .75em .3em; border-radius:99px; color:var(--ink);
+    font:400 clamp(12px,2.5vw,24px)/1.25 Anton, Impact, sans-serif; letter-spacing:.02em; white-space:nowrap; pointer-events:none; }
+  .tag.a { left:clamp(8px,1.8vw,18px); background:#f2f2f2; } .tag.b { right:clamp(8px,1.8vw,18px); background:var(--green); }
+  .bar { position:absolute; left:50%; bottom:clamp(8px,1.8vw,18px); transform:translateX(-50%); display:flex; gap:4px; padding:4px;
+    border-radius:99px; background:rgba(17,17,17,.86); }
+  .bar button { all:unset; cursor:pointer; padding:7px 13px; border-radius:99px; font:600 clamp(11px,1.7vw,14px)/1.1 "Segoe UI", Roboto, Arial, sans-serif;
+    color:#c9c9cd; white-space:nowrap; }
+  .bar button:hover { color:#fff; } .bar button[aria-pressed=true] { background:#f2f2f2; color:var(--ink); }
+  .bar button:focus-visible { box-shadow:0 0 0 2px var(--green); }
+  .hint { position:absolute; top:calc(50% + 34px); transform:translateX(-50%); padding:5px 12px; border-radius:99px; 
+    background:rgba(17,17,17,.8); font-size:12px; white-space:nowrap; pointer-events:none; transition:opacity .3s; left:clamp(64px, var(--split), calc(100% - 64px)); }
+  .mine .hint { opacity:0; }
+  @media (max-width:430px) { .tag span, .hint { display:none; } .bar button { padding:7px 10px; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+  <div class="side low"><div class="zoom"><img class="tex" id="lt" alt=""><img class="wire" id="lw" alt=""></div></div>
+  <div class="side high"><div class="zoom"><img class="tex" id="ht" alt=""><img class="wire" id="hw" alt=""></div></div>
+  <span class="line"><span class="knob"></span></span>
+  <span class="hint">Drag to compare</span>
+  <span class="tag a"><span>ORIGINAL&nbsp; </span><b id="hn" style="font-weight:400"></b></span>
+  <span class="tag b"><span>BAKE MASTER&nbsp; </span><b id="ln" style="font-weight:400"></b></span>
+</div>
+<div class="bar" id="bar">
+  <button id="bt" aria-pressed="true">Textured</button><button id="bw" aria-pressed="false">Wireframe</button><button id="bz" aria-pressed="false">Zoom in</button>
+</div>
+<script src="models.js"></script>
+<script>
+(function () {
+  // compare.html?m=<model>: the pictures are img/<model>_{high,low}_{tex,wire}.webp, the numbers come from models.js
+  var $ = function (i) { return document.getElementById(i); };
+  var key = new URLSearchParams(location.search).get("m"), M = window.MODELS;
+  if (!Object.prototype.hasOwnProperty.call(M, key)) key = Object.keys(M)[0];
+  var m = M[key], stage = $("stage"), root = document.documentElement, split = 50, mine = false;
+  var src = function (p) { return "img/" + key + "_" + p + ".webp?v=" + (m.v || 1); };
+  $("ht").src = src("high_tex"); $("lt").src = src("low_tex"); $("hw").src = src("high_wire"); $("lw").src = src("low_wire");
+  $("hn").textContent = m.high.toLocaleString("en-US") + " " + m.unit; $("ln").textContent = m.low.toLocaleString("en-US") + " " + m.unit;
+  stage.setAttribute("aria-label", m.name + ": original on the left, Bake Master low poly on the right. Drag to compare.");
+  root.style.setProperty("--fx", m.focus[0] * 100 + "%"); root.style.setProperty("--fy", m.focus[1] * 100 + "%");
+  function set(p) { split = Math.max(0, Math.min(100, p)); root.style.setProperty("--split", split + "%"); stage.setAttribute("aria-valuenow", Math.round(split)); }
+  function wires(on) { stage.classList.toggle("wires", on); $("bw").setAttribute("aria-pressed", on); $("bt").setAttribute("aria-pressed", !on); }
+  function zoom(z) { root.style.setProperty("--zoom", z); var on = z > 1.05; $("bz").setAttribute("aria-pressed", on); $("bz").textContent = on ? "Zoom out" : "Zoom in"; }
+  function take() { if (!mine) { mine = true; stage.classList.add("mine", "ease"); } }
+  function at(e) { var r = stage.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+  stage.addEventListener("pointerdown", function (e) { take(); stage.setPointerCapture(e.pointerId); at(e); });
+  stage.addEventListener("pointermove", function (e) { if (stage.hasPointerCapture(e.pointerId)) at(e); });
+  stage.addEventListener("keydown", function (e) { var s = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (s) { take(); set(split + s); e.preventDefault(); } });
+  $("bt").onclick = function () { take(); wires(false); }; $("bw").onclick = function () { take(); wires(true); };
+  $("bz").onclick = function () { var z = parseFloat(root.style.getPropertyValue("--zoom")) || 1; take(); zoom(z > 1.05 ? 1 : m.zoom); };
+
+  // Until somebody touches it, it plays like the old GIF: zoom in, sweep, wireframe, sweep back, zoom out.
+  var E = function (u) { u = Math.max(0, Math.min(1, u)); return .5 - .5 * Math.cos(Math.PI * u); }, L = function (a, b, u) { return a + (b - a) * E(u); };
+  function play(t) {
+    t %= 15;
+    set(t < 2 ? L(50, 92, t / 2) : t < 5 ? 92 : t < 8 ? L(92, 8, (t - 5) / 3) : t < 9 ? 8 : t < 12 ? L(8, 92, (t - 9) / 3) : t < 13 ? 92 : L(92, 50, (t - 13) / 2));
+    zoom(t < 1 ? 1 : t < 4 ? L(1, m.zoom, (t - 1) / 3) : t < 11 ? m.zoom : t < 14 ? L(m.zoom, 1, (t - 11) / 3) : 1);
+    wires(t >= 4.4 && t < 10.5);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var seen = false, at0 = 0, last = 0;
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; }).observe(stage);
+    (function tick(now) {
+      if (mine) return;
+      if (seen && last && $("ht").complete && $("lt").complete) { at0 += Math.min(100, now - last) / 1000; play(at0); }
+      last = now; requestAnimationFrame(tick);
+    })(0);
+  }
+  set(50);
+})();
+</script>
+</body>
+</html>
