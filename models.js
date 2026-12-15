@@ -23,6 +23,18 @@ window.MODELS = {
   "zoom": 2.4,
   "v": 1797351203
  },
+ "armchair": {
+  "name": "Armchair",
+  "high": 554097,
+  "low": 70862,
+  "unit": "FACES",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 2.2,
+  "v": 1797358352
+ },
  "jack": {
   "name": "Car jack",
   "high": 714763,
@@ -34,5 +46,29 @@ window.MODELS = {
   ],
   "zoom": 2.2,
   "v": 1797355604
+ },
+ "shredder_motor": {
+  "name": "Garden shredder, motor",
+  "high": 806590,
+  "low": 20912,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "zoom": 2.0,
+  "v": 1797357763
+ },
+ "shredder_switch": {
+  "name": "Garden shredder, switch panel",
+  "high": 806590,
+  "low": 20912,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 2.0,
+  "v": 1797357875
  }
 };
