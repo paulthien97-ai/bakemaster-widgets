@@ -38,7 +38,7 @@
   .hint { position:absolute; top:calc(50% + 34px); transform:translateX(-50%); padding:5px 12px; border-radius:99px; 
     background:rgba(17,17,17,.8); font-size:12px; white-space:nowrap; pointer-events:none; transition:opacity .3s; left:clamp(64px, var(--split), calc(100% - 64px)); }
   .mine .hint { opacity:0; }
-  @media (max-width:430px) { .tag span, .hint { display:none; } .bar button { padding:7px 10px; } }
+  @media (max-width:430px) { .tag span, .hint { display:none; } .knob { width:34px; height:34px; margin:-17px 0 0 -17px; } .knob::before { left:-3px; } .knob::after { right:-3px; } .bar button { padding:7px 10px; } }
 </style>
 </head>
 <body>
