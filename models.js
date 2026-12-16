@@ -119,6 +119,18 @@ window.MODELS = {
   "zoom": 2.4,
   "v": 1797407187
  },
+ "lounge": {
+  "name": "Leather lounge chair",
+  "high": 371569,
+  "low": 9141,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 2.2,
+  "v": 1797409183
+ },
  "oscilloscope": {
   "name": "Oscilloscope",
   "high": 297662,
