@@ -117,7 +117,7 @@ window.MODELS = {
    0.35
   ],
   "zoom": 2.4,
-  "v": 1797407107
+  "v": 1797407187
  },
  "oscilloscope": {
   "name": "Oscilloscope",
@@ -129,6 +129,6 @@ window.MODELS = {
    0.55
   ],
   "zoom": 2.2,
-  "v": 1797407068
+  "v": 1797407153
  }
 };
