@@ -47,6 +47,30 @@ window.MODELS = {
   "zoom": 2.2,
   "v": 1797355604
  },
+ "drone": {
+  "name": "Drone",
+  "high": 197866,
+  "low": 8197,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 2.0,
+  "v": 1797404583
+ },
+ "archnobot": {
+  "name": "Archnobot",
+  "high": 419130,
+  "low": 17782,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 2.0,
+  "v": 1797405661
+ },
  "shredder_motor": {
   "name": "Garden shredder, motor",
   "high": 806590,
@@ -70,5 +94,41 @@ window.MODELS = {
   ],
   "zoom": 2.0,
   "v": 1797357875
+ },
+ "horse": {
+  "name": "Armored horse",
+  "high": 487064,
+  "low": 23907,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "zoom": 2.2,
+  "v": 1797404804
+ },
+ "knight": {
+  "name": "Dark fantasy knight",
+  "high": 397952,
+  "low": 17296,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.35
+  ],
+  "zoom": 2.4,
+  "v": 1797407003
+ },
+ "oscilloscope": {
+  "name": "Oscilloscope",
+  "high": 297662,
+  "low": 12947,
+  "unit": "FACES",
+  "focus": [
+   0.4,
+   0.55
+  ],
+  "zoom": 2.2,
+  "v": 1797406964
  }
 };
