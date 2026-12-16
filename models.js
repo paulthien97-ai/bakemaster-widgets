@@ -26,14 +26,14 @@ window.MODELS = {
  "armchair": {
   "name": "Armchair",
   "high": 554097,
-  "low": 70862,
+  "low": 6927,
   "unit": "FACES",
   "focus": [
    0.5,
    0.45
   ],
   "zoom": 2.2,
-  "v": 1797358352
+  "v": 1797402295
  },
  "jack": {
   "name": "Car jack",
