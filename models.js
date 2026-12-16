@@ -131,6 +131,18 @@ window.MODELS = {
   "zoom": 2.2,
   "v": 1797409183
  },
+ "panel": {
+  "name": "Rusty control panel",
+  "high": 263656,
+  "low": 10204,
+  "unit": "QUADS",
+  "focus": [
+   0.45,
+   0.4
+  ],
+  "zoom": 2.2,
+  "v": 1797413017
+ },
  "oscilloscope": {
   "name": "Oscilloscope",
   "high": 297662,
@@ -166,5 +178,17 @@ window.MODELS = {
   ],
   "zoom": 2.4,
   "v": 1797410609
+ },
+ "rock": {
+  "name": "Rock",
+  "high": 563247,
+  "low": 6833,
+  "unit": "FACES",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "zoom": 2.4,
+  "v": 1797412881
  }
 };
