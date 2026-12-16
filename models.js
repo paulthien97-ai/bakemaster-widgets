@@ -98,14 +98,14 @@ window.MODELS = {
  "horse": {
   "name": "Armored horse",
   "high": 487064,
-  "low": 23907,
+  "low": 23955,
   "unit": "QUADS",
   "focus": [
    0.5,
    0.4
   ],
   "zoom": 2.2,
-  "v": 1797404804
+  "v": 1797411262
  },
  "knight": {
   "name": "Dark fantasy knight",
@@ -142,5 +142,29 @@ window.MODELS = {
   ],
   "zoom": 2.2,
   "v": 1797407153
+ },
+ "controller": {
+  "name": "Game controller",
+  "high": 37135,
+  "low": 7130,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "zoom": 2.4,
+  "v": 1797411164
+ },
+ "meter": {
+  "name": "Gas meter",
+  "high": 16628,
+  "low": 5597,
+  "unit": "QUADS",
+  "focus": [
+   0.46,
+   0.4
+  ],
+  "zoom": 2.4,
+  "v": 1797410609
  }
 };
