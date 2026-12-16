@@ -53,7 +53,7 @@
 <div class="bar" id="bar">
   <button id="bt" aria-pressed="true">Textured</button><button id="bw" aria-pressed="false">Wireframe</button><button id="bz" aria-pressed="false">Zoom in</button>
 </div>
-<script src="models.js"></script>
+<script>document.write("<script src=\"models.js?t=" + Math.floor(Date.now() / 60000) + "\"><\/script>");</script>
 <script>
 (function () {
   // compare.html?m=<model>: the pictures are img/<model>_{high,low}_{tex,wire}.webp, the numbers come from models.js
