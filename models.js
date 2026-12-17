@@ -190,5 +190,17 @@ window.MODELS = {
   ],
   "zoom": 2.4,
   "v": 1797412881
+ },
+ "axe": {
+  "name": "Battle axe",
+  "high": 46127,
+  "low": 11039,
+  "unit": "QUADS",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "zoom": 2.4,
+  "v": 1797413099
  }
 };
