@@ -2,14 +2,14 @@ window.MODELS = {
  "shredder": {
   "name": "Garden shredder",
   "high": 806590,
-  "low": 20912,
+  "low": 31733,
   "unit": "QUADS",
   "focus": [
    0.52,
    0.4
   ],
   "zoom": 2.2,
-  "v": 1797357073
+  "v": 1797487550
  },
  "drill": {
   "name": "Cordless drill",
