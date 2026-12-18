@@ -206,13 +206,13 @@ window.MODELS = {
  "velvet": {
   "name": "Velvet armchair",
   "high": 1132416,
-  "low": 24199,
-  "unit": "FACES",
+  "low": 23294,
+  "unit": "QUADS",
   "focus": [
    0.5,
    0.45
   ],
   "zoom": 2.2,
-  "v": 1797498201
+  "v": 1797518484
  }
 };
